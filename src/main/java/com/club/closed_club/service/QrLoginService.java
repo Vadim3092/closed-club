@@ -5,6 +5,7 @@ import com.club.closed_club.dto.LoginResponseDto;
 import com.club.closed_club.entity.Participant;
 import com.club.closed_club.entity.QrCode;
 import com.club.closed_club.exception.AgeRestrictionException;
+import com.club.closed_club.exception.ParticipantDataException;
 import com.club.closed_club.exception.QrCodeAlreadyUsedException;
 import com.club.closed_club.exception.QrCodeNotFoundException;
 import com.club.closed_club.repository.QrCodeRepository;
@@ -38,7 +39,7 @@ public class QrLoginService {
 
         Integer age = code.getParticipant().getAge();
         if (age == null) {
-            throw new IllegalArgumentException("Возраст должен быть указан.");
+            throw new ParticipantDataException("Возраст должен быть указан.");
         }
 
         if (age < 18) {
@@ -58,9 +59,6 @@ public class QrLoginService {
         Participant participant = code.getParticipant();
         String fullName = participant.getLastName() + " " + participant.getFirstName() + " " + participant.getMiddleName();
 
-        LoginResponseDto response = new LoginResponseDto();
-        response.setFullName(fullName);
-        response.setNewQrCode(newCode.getUuid());
-        return response;
+        return new LoginResponseDto(fullName, newCode.getUuid());
     }
 }

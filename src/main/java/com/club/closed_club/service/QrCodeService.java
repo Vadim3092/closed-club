@@ -31,9 +31,9 @@ public class QrCodeService {
     }
 
     public QrCodeResponseDto createQrCode(QrCodeRequestDto request) {
-        Optional<Participant> optionalParticipant = participantRepository.findById(request.getParticipantId());
+        Optional<Participant> optionalParticipant = participantRepository.findById(request.participantId());
         if (optionalParticipant.isEmpty()) {
-            throw new ParticipantNotFoundException("Участник с id " + request.getParticipantId() + " не найден.");
+            throw new ParticipantNotFoundException("Участник с id " + request.participantId() + " не найден.");
         }
 
         Participant participant = optionalParticipant.get();
@@ -69,9 +69,9 @@ public class QrCodeService {
             throw new QrCodeNotFoundException("Код с id " + id + " не найден.");
         }
 
-        Optional<Participant> optionalParticipant = participantRepository.findById(request.getParticipantId());
+        Optional<Participant> optionalParticipant = participantRepository.findById(request.participantId());
         if (optionalParticipant.isEmpty()) {
-            throw new ParticipantNotFoundException("Участник с id " + request.getParticipantId() + " не найден.");
+            throw new ParticipantNotFoundException("Участник с id " + request.participantId() + " не найден.");
         }
 
         QrCode qrCode = optionalQrCode.get();

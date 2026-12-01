@@ -4,32 +4,20 @@ import com.club.closed_club.dto.QrCodeRequestDto;
 import com.club.closed_club.dto.QrCodeResponseDto;
 import com.club.closed_club.entity.Participant;
 import com.club.closed_club.entity.QrCode;
-import org.springframework.stereotype.Component;
-
-import java.util.UUID;
-
-@Component
-public class QrCodeMapper {
-
-    public QrCode toEntity(QrCodeRequestDto request, Participant participant) {
-        QrCode qrCode = new QrCode();
-        qrCode.setUuid(UUID.randomUUID());
-        qrCode.setUsed(false);
-        qrCode.setParticipant(participant);
-
-        return qrCode;
-    }
-
-    public QrCodeResponseDto toDto(QrCode qrCode) {
-        QrCodeResponseDto response = new QrCodeResponseDto();
-        response.setId(qrCode.getId());
-        response.setUuid(qrCode.getUuid());
-        response.setUsed(qrCode.getUsed());
-        response.setUsedAt(qrCode.getUsedAt());
-        response.setParticipantId(qrCode.getParticipant().getId());
-
-        return response;
-    }
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 
+@Mapper(componentModel = "spring")
+public interface QrCodeMapper {
+
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "uuid", expression = "java(java.util.UUID.randomUUID())")
+    @Mapping(target = "used", constant = "false")
+    @Mapping(target = "usedAt", ignore = true)
+    QrCode toEntity(QrCodeRequestDto request, Participant participant);
+
+    @Mapping(source = "participant.id", target = "participantId")
+    QrCodeResponseDto toDto(QrCode qrCode);
 }

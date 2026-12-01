@@ -1,19 +1,7 @@
 package com.club.closed_club.dto;
 
 
-public class QrCodeRequestDto {
+import jakarta.validation.constraints.NotNull;
 
-
-    private Long participantId;
-
-    public QrCodeRequestDto() {
-    }
-
-    public Long getParticipantId() {
-        return participantId;
-    }
-
-    public void setParticipantId(Long participantId) {
-        this.participantId = participantId;
-    }
+public record QrCodeRequestDto(@NotNull(message = "id участника обязателен") Long participantId) {
 }

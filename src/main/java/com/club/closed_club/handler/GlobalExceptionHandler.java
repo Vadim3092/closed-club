@@ -1,14 +1,13 @@
 package com.club.closed_club.handler;
 
 
-import com.club.closed_club.exception.AgeRestrictionException;
-import com.club.closed_club.exception.ParticipantNotFoundException;
-import com.club.closed_club.exception.QrCodeAlreadyUsedException;
-import com.club.closed_club.exception.QrCodeNotFoundException;
+import com.club.closed_club.exception.*;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import java.util.List;
 import java.util.Map;
 
 @RestControllerAdvice
@@ -34,8 +33,17 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(404).body(Map.of("error", exception.getMessage()));
     }
 
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<Map<String, String>> handleIllegalArgument(IllegalArgumentException exception) {
+    @ExceptionHandler(ParticipantDataException.class)
+    public ResponseEntity<Map<String, String>> handleIllegalArgument(ParticipantDataException exception) {
         return ResponseEntity.status(400).body(Map.of("error", exception.getMessage()));
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, List<String>>> handleValidationExceptions(MethodArgumentNotValidException exception) {
+        List<String> errors = exception.getBindingResult().getFieldErrors()
+                .stream()
+                .map(error -> error.getDefaultMessage())
+                .toList();
+        return ResponseEntity.status(400).body(Map.of("errors", errors));
     }
 }

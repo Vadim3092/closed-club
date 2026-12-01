@@ -3,12 +3,13 @@ package com.club.closed_club.controller;
 import com.club.closed_club.dto.QrCodeRequestDto;
 import com.club.closed_club.dto.QrCodeResponseDto;
 import com.club.closed_club.service.QrCodeService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/qr-codes")
+@RequestMapping("/api/v1/qr-codes")
 public class QrCodeController {
 
     private final QrCodeService qrCodeService;
@@ -18,7 +19,7 @@ public class QrCodeController {
     }
 
     @PostMapping
-    public QrCodeResponseDto createQrCode(@RequestBody QrCodeRequestDto request) {
+    public QrCodeResponseDto createQrCode(@Valid @RequestBody QrCodeRequestDto request) {
         return qrCodeService.createQrCode(request);
     }
 
@@ -33,7 +34,7 @@ public class QrCodeController {
     }
 
     @PutMapping("/{id}")
-    public QrCodeResponseDto updateQrCode(@PathVariable Long id, @RequestBody QrCodeRequestDto request) {
+    public QrCodeResponseDto updateQrCode(@PathVariable Long id,@Valid @RequestBody QrCodeRequestDto request) {
         return qrCodeService.updateQrCode(id, request);
     }
 

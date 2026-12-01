@@ -4,12 +4,12 @@ import com.club.closed_club.dto.ParticipantRequestDto;
 import com.club.closed_club.dto.ParticipantResponseDto;
 import com.club.closed_club.entity.Participant;
 import com.club.closed_club.entity.QrCode;
-import com.club.closed_club.exception.AgeRestrictionException;
 import com.club.closed_club.exception.ParticipantNotFoundException;
 import com.club.closed_club.mapper.ParticipantMapper;
 import com.club.closed_club.repository.ParticipantRepository;
 import com.club.closed_club.repository.QrCodeRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -31,14 +31,8 @@ public class ParticipantService {
         this.participantMapper = participantMapper;
     }
 
+    @Transactional
     public ParticipantResponseDto createParticipant(ParticipantRequestDto request) {
-        if (request.getAge() == null) {
-            throw new IllegalArgumentException("Возраст должен быть указан.");
-        }
-
-        if (request.getAge() < 18) {
-            throw new AgeRestrictionException("Регистрация только с 18 лет");
-        }
 
         Participant participant = participantMapper.toEntity(request);
 
@@ -69,31 +63,25 @@ public class ParticipantService {
         return participantMapper.toDto(optionalParticipant.get());
     }
 
+    @Transactional
     public ParticipantResponseDto updateParticipant(Long id, ParticipantRequestDto updated) {
         Optional<Participant> optionalParticipant = participantRepository.findById(id);
         if (optionalParticipant.isEmpty()) {
             throw new ParticipantNotFoundException("Участник с id " + id + " не найден.");
         }
 
-        if (updated.getAge() == null) {
-            throw new IllegalArgumentException("Возраст должен быть указан.");
-        }
-
-        if (updated.getAge() < 18) {
-            throw new AgeRestrictionException("Регистрация только с 18 лет.");
-        }
-
         Participant existing = optionalParticipant.get();
 
-        existing.setFirstName(updated.getFirstName());
-        existing.setLastName(updated.getLastName());
-        existing.setMiddleName(updated.getMiddleName());
-        existing.setAge(updated.getAge());
+        existing.setFirstName(updated.firstName());
+        existing.setLastName(updated.lastName());
+        existing.setMiddleName(updated.middleName());
+        existing.setAge(updated.age());
 
         Participant saved = participantRepository.save(existing);
         return participantMapper.toDto(saved);
     }
 
+    @Transactional
     public void deleteParticipant(Long id) {
         Optional<Participant> optionalParticipant = participantRepository.findById(id);
         if (optionalParticipant.isEmpty()) {
