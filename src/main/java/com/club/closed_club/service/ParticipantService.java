@@ -63,7 +63,6 @@ public class ParticipantService {
         return participantMapper.toDto(optionalParticipant.get());
     }
 
-    @Transactional
     public ParticipantResponseDto updateParticipant(Long id, ParticipantRequestDto updated) {
         Optional<Participant> optionalParticipant = participantRepository.findById(id);
         if (optionalParticipant.isEmpty()) {
@@ -81,7 +80,6 @@ public class ParticipantService {
         return participantMapper.toDto(saved);
     }
 
-    @Transactional
     public void deleteParticipant(Long id) {
         Optional<Participant> optionalParticipant = participantRepository.findById(id);
         if (optionalParticipant.isEmpty()) {
